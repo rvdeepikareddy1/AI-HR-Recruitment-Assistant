@@ -1,0 +1,27 @@
+SOFTWARE ENGINEER JOB DESCRIPTION
+
+Position: Software Engineer
+
+Required Skills:
+- Java
+- SQL
+- Git
+- REST APIs
+- Data Structures and Algorithms
+
+Preferred Skills:
+- Python
+- Flask
+- Docker
+- LangChain
+
+Minimum Experience:
+0 years
+
+Responsibilities:
+- Develop and maintain software applications.
+- Write efficient and maintainable code.
+- Work with databases and SQL queries.
+- Develop and consume REST APIs.
+- Use Git for version control.
+- Solve programming and algorithmic problems.

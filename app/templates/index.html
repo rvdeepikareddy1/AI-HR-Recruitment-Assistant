@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI HR Recruitment Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            color: #d1d5db;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .card-description {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input[type="file"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            background: white;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #4b5563;
+        }
+
+        .button {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 25px;
+            margin-top: 22px;
+            background: #111827;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #374151;
+        }
+
+        .center-button {
+            text-align: center;
+        }
+
+        .error {
+            background: #fee2e2;
+            border-left: 5px solid #dc2626;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+        }
+
+        .report-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .report-header h2 {
+            margin-bottom: 5px;
+        }
+
+        .section {
+            margin-top: 28px;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        .candidate-box {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .recommendation {
+            padding: 18px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-failure {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .skill {
+            background: #eef2ff;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .missing-skill {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .policy-answer {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f9fafb;
+            border-left: 5px solid #111827;
+            border-radius: 7px;
+            line-height: 1.7;
+        }
+
+        .rejection-box {
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 18px;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>AI HR Recruitment Assistant</h1>
+
+    <p>
+        AI-powered candidate screening and HR policy assistance
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    {% if error %}
+
+    <div class="error">
+
+        <strong>Error:</strong>
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- CANDIDATE SCREENING -->
+
+    <div class="card">
+
+        <h2>Candidate Screening</h2>
+
+        <p class="card-description">
+
+            Upload a candidate resume and job description
+            to evaluate skills, experience, eligibility,
+            and generate interview questions.
+
+        </p>
+
+
+        <form method="POST"
+              action="/"
+              enctype="multipart/form-data">
+
+
+            <label for="resume">
+                Candidate Resume (PDF)
+            </label>
+
+            <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf"
+                    required
+            >
+
+
+            <label for="job_description">
+                Job Description (TXT)
+            </label>
+
+            <input
+                    type="file"
+                    id="job_description"
+                    name="job_description"
+                    accept=".txt"
+                    required
+            >
+
+
+            <div class="center-button">
+
+                <button
+                        type="submit"
+                        class="button"
+                >
+                    Screen Candidate
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- HR POLICY ASSISTANT -->
+
+    <div class="card">
+
+        <h2>HR Policy Assistant</h2>
+
+        <p class="card-description">
+
+            Ask questions about company policies
+            using the HR knowledge base.
+
+        </p>
+
+
+        <form method="POST"
+              action="/policy">
+
+
+            <label for="policy_question">
+                HR Policy Question
+            </label>
+
+            <input
+                    type="text"
+                    id="policy_question"
+                    name="policy_question"
+                    placeholder="Example: What is the sick leave policy?"
+                    value="{{ policy_question or '' }}"
+                    required
+            >
+
+
+            <div class="center-button">
+
+                <button
+                        type="submit"
+                        class="button"
+                >
+                    Ask HR Assistant
+                </button>
+
+            </div>
+
+        </form>
+
+
+        {% if policy_answer %}
+
+        <div class="policy-answer">
+
+            <h3>Answer</h3>
+
+            <p>
+                {{ policy_answer }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- SCREENING REPORT -->
+
+    {% if report %}
+
+    <div class="card">
+
+        <div class="report-header">
+
+            <h2>Candidate Screening Report</h2>
+
+            <p>
+                Automated recruitment evaluation
+            </p>
+
+        </div>
+
+
+        <!-- CANDIDATE -->
+
+        <div class="section">
+
+            <h3>Candidate Information</h3>
+
+            <div class="candidate-box">
+
+                <p>
+                    <strong>Name:</strong>
+                    {{ report.candidate_name }}
+                </p>
+
+                <p>
+                    <strong>Experience:</strong>
+                    {{ report.candidate_experience }}
+                    years
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Skill Match
+                </div>
+
+                <div class="stat-value">
+                    {{ report.skill_match_percentage }}%
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Experience Requirement
+                </div>
+
+                <div class="stat-value">
+
+                    {% if report.experience_requirement_met %}
+
+                    <span class="status status-success">
+                        Satisfied
+                    </span>
+
+                    {% else %}
+
+                    <span class="status status-failure">
+                        Not Satisfied
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOB REQUIREMENTS -->
+
+        <div class="section">
+
+            <h3>Job Requirements</h3>
+
+            <p>
+                <strong>Required Skills</strong>
+            </p>
+
+            <ul class="skills">
+
+                {% for skill in report.required_skills %}
+
+                <li class="skill">
+                    {{ skill }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            <p>
+                <strong>Minimum Experience:</strong>
+                {{ report.required_experience }}
+                years
+            </p>
+
+        </div>
+
+
+        <!-- SKILL ANALYSIS -->
+
+        <div class="section">
+
+            <h3>Skill Analysis</h3>
+
+            <p>
+                <strong>Matched Skills</strong>
+            </p>
+
+            {% if report.matched_skills %}
+
+            <ul class="skills">
+
+                {% for skill in report.matched_skills %}
+
+                <li class="skill">
+                    {{ skill }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>None</p>
+
+            {% endif %}
+
+
+            <p>
+                <strong>Missing Skills</strong>
+            </p>
+
+            {% if report.missing_skills %}
+
+            <ul class="skills">
+
+                {% for skill in report.missing_skills %}
+
+                <li class="skill missing-skill">
+                    {{ skill }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <p>None</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- EXPERIENCE -->
+
+        <div class="section">
+
+            <h3>Experience Analysis</h3>
+
+            <p>
+                Candidate Experience:
+                <strong>
+                    {{ report.candidate_experience }}
+                    years
+                </strong>
+            </p>
+
+            <p>
+                Required Experience:
+                <strong>
+                    {{ report.required_experience }}
+                    years
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- RECOMMENDATION -->
+
+        <div class="section">
+
+            <h3>Final Recommendation</h3>
+
+            <div class="recommendation">
+                {{ report.recommendation }}
+            </div>
+
+        </div>
+
+
+        <!-- REJECTION -->
+
+        {% if not report.eligible and report.rejection_reason %}
+
+        <div class="section">
+
+            <h3>Screening Decision</h3>
+
+            <div class="rejection-box">
+
+                {{ report.rejection_reason }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- INTERVIEW QUESTIONS -->
+
+        {% if report.eligible and report.interview_questions %}
+
+        <div class="section">
+
+            <h3>Interview Questions</h3>
+
+            <ol>
+
+                {% for question in report.interview_questions %}
+
+                <li>
+                    {{ question }}
+                </li>
+
+                {% endfor %}
+
+            </ol>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+<div class="footer">
+
+    AI HR Recruitment Assistant ·
+    LangGraph · LangChain · RAG · FAISS · Ollama
+
+</div>
+
+
+</body>
+
+</html>

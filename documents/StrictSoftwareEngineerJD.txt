@@ -1,0 +1,23 @@
+SOFTWARE ENGINEER JOB DESCRIPTION
+
+Position: Senior Software Engineer
+
+Required Skills:
+- Java
+- C++
+- Kubernetes
+- AWS
+- Docker
+
+Preferred Skills:
+- Python
+- REST APIs
+
+Minimum Experience:
+3 years
+
+Responsibilities:
+- Develop and maintain software applications.
+- Design scalable software systems.
+- Work with cloud infrastructure.
+- Deploy applications using containers.

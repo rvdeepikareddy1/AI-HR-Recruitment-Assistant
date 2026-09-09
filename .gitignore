@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded files
+uploads/
+
+# Generated vector database
+data/hr_vector_db/
+
+# Test files
+test_resume.py
+test_job_parser.py
+
+# Local test resume
+resume.pdf
+
+# Environment files
+.env
+
+# IDE files
+.idea/
+*.iml

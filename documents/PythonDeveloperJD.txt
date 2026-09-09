@@ -1,0 +1,23 @@
+PYTHON DEVELOPER JOB DESCRIPTION
+
+Position: Python Developer
+
+Required Skills:
+- Python
+- SQL
+- Git
+
+Preferred Skills:
+- REST APIs
+- Flask
+- FastAPI
+- Docker
+
+Responsibilities:
+- Develop and maintain Python applications.
+- Write and optimize SQL queries.
+- Use Git for version control.
+- Develop and consume REST APIs.
+- Debug and maintain software applications.
+
+Candidates should have strong programming fundamentals and problem-solving skills.
