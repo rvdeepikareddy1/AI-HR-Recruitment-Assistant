@@ -34,3 +34,4 @@ class ScreeningReport(BaseModel):
 
     recommendation: str
     interview_questions: List[str]
+    rejection_reason: str
